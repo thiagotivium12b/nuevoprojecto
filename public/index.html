@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Produtos cadastrados</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { border-collapse: collapse; width: 80%; margin: 20px auto; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    #create-link { display: block; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Produtos cadastrados</h1>
+  <table id="products-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Preço</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <a id="create-link" href="create.html">Adicionar novo produto</a>
+
+  <script>
+    async function loadProducts() {
+      try {
+        const resp = await fetch('/products');
+        const products = await resp.json();
+        const tbody = document.querySelector('#products-table tbody');
+        tbody.innerHTML = '';
+        products.forEach(p => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${p.id}</td><td>${p.name}</td><td>${p.price}</td>`;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Erro carregando produtos', err);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', loadProducts);
+  </script>
+</body>
+</html>

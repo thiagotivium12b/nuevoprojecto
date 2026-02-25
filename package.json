@@ -1,0 +1,13 @@
+{
+  "name": "web_03mc_project",
+  "version": "1.0.0",
+  "description": "Projeto com frontend e backend para produtos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  }
+}
