@@ -1,0 +1,83 @@
+/* general */
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       background: #fafafa; color: #333; margin: 0; padding: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+/* navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #34495e;
+  padding: 10px 20px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.navbar .brand {
+  color: #ecf0f1;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+.navbar .nav-link {
+  color: #ecf0f1;
+  text-decoration: none;
+  padding: 6px 10px;
+  background: #2ecc71;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.navbar .nav-link:hover {
+  background: #27ae60;
+}
+
+/* table styles */
+table { border-collapse: collapse; width: 90%; margin: 0 auto 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background: #3498db; color: white; }
+tr:nth-child(even) { background: #f9f9f9; }
+tr:hover { background: #f1f1f1; }
+
+/* form styles */
+body.max-width-form { max-width: 500px; margin: 40px auto; }
+label { display: block; margin-top: 10px; color: #555; }
+input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover { background: #2980b9; }
+
+/* link style */
+a#create-link {
+  display: inline-block;
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px 15px;
+  background: #2ecc71;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+a#create-link:hover { background: #27ae60; }
+
+/* utility */
+.text-center { text-align: center; }
+
+@media (max-width: 600px) {
+  table, body.max-width-form { width: 100%; }
+  .container { padding: 10px; }
+}

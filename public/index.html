@@ -2,28 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Produtos cadastrados</title>
-  <style>
-    body { font-family: Arial, sans-serif; }
-    table { border-collapse: collapse; width: 80%; margin: 20px auto; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    th { background: #f4f4f4; }
-    #create-link { display: block; text-align: center; margin-top: 20px; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1 style="text-align:center;">Produtos cadastrados</h1>
-  <table id="products-table">
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="brand">Meu Estoque</a>
+      <a href="create.html" class="nav-link">Adicionar novo produto</a>
+    </nav>
+    <h1>Produtos cadastrados</h1>
+    <table id="products-table">
     <thead>
       <tr>
         <th>ID</th>
         <th>Nome</th>
         <th>Preço</th>
+        <th>Ações</th>
       </tr>
     </thead>
     <tbody></tbody>
   </table>
-  <a id="create-link" href="create.html">Adicionar novo produto</a>
+    <a id="create-link" href="create.html">Adicionar novo produto</a>
+  </div>
 
   <script>
     async function loadProducts() {
@@ -34,14 +36,37 @@
         tbody.innerHTML = '';
         products.forEach(p => {
           const tr = document.createElement('tr');
-          tr.innerHTML = `<td>${p.id}</td><td>${p.name}</td><td>${p.price}</td>`;
+          tr.innerHTML = `<td>${p.id}</td><td>${p.name}</td><td>${p.price}</td>
+            <td><button data-id="${p.id}" class="delete-btn">Apagar</button></td>`;
           tbody.appendChild(tr);
         });
       } catch (err) {
         console.error('Erro carregando produtos', err);
       }
     }
-    document.addEventListener('DOMContentLoaded', loadProducts);
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProducts();
+      // delegate delete clicks
+      document.querySelector('#products-table').addEventListener('click', async (e) => {
+        if (e.target.classList.contains('delete-btn')) {
+          const id = e.target.getAttribute('data-id');
+          if (confirm('Tem certeza que deseja excluir o produto com ID ' + id + '?')) {
+            try {
+              const resp = await fetch('/products/' + id, { method: 'DELETE' });
+              if (resp.ok) {
+                alert('Produto apagado com sucesso!');
+                loadProducts();
+              } else {
+                const err = await resp.json();
+                alert('Erro: ' + (err.error || 'desconhecido'));
+              }
+            } catch (err) {
+              console.error('Erro apagando produto', err);
+            }
+          }
+        }
+      });
+    });
   </script>
 </body>
 </html>

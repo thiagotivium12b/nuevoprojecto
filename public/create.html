@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cadastrar produto</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
-    label { display: block; margin-top: 10px; }
-    input[type="text"], input[type="number"] { width: 100%; padding: 8px; }
-    button { margin-top: 15px; padding: 10px 15px; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <h1>Cadastrar produto</h1>
-  <form id="product-form">
+<body class="max-width-form">
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="brand">Meu Estoque</a>
+      <a href="index.html" class="nav-link">Voltar à lista</a>
+    </nav>
+    <h1>Cadastrar produto</h1>
+    <form id="product-form" action="/products" method="post">
     <label for="name">Nome:</label>
     <input type="text" id="name" name="name" required />
 
@@ -21,7 +22,8 @@
 
     <button type="submit">Salvar</button>
   </form>
-  <p><a href="index.html">Voltar à lista</a></p>
+    <p><a href="index.html" class="create-link">Voltar à lista</a></p>
+  </div>
   <script>
     document.getElementById('product-form').addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -43,6 +45,7 @@
         }
       } catch (e) {
         console.error('Erro cadastrando', e);
+        alert('Não foi possível enviar o formulário. Verifique se o servidor está rodando.');
       }
     });
   </script>
