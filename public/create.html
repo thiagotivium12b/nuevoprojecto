@@ -25,19 +25,26 @@
     <p><a href="index.html" class="create-link">Voltar à lista</a></p>
   </div>
   <script>
+    // when serving the page from a different origin (e.g. via Live Server on :5500)
+    // the relative path `/products` won't reach our express backend on :3000.
+    // either run the Node server and open the page through it or point fetch
+    // at the correct host explicitly.
+    const API_HOST = 'http://localhost:3000'; // change if your backend uses a different host/port
+
     document.getElementById('product-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const name = document.getElementById('name').value;
       const price = parseFloat(document.getElementById('price').value) || 0;
 
       try {
-        const resp = await fetch('/products', {
+        const resp = await fetch(`${API_HOST}/products`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, price })
         });
         if (resp.ok) {
           alert('Produto cadastrado!');
+          // after successful creation, reload from same origin as the form
           window.location.href = 'index.html';
         } else {
           const err = await resp.json();
@@ -45,7 +52,7 @@
         }
       } catch (e) {
         console.error('Erro cadastrando', e);
-        alert('Não foi possível enviar o formulário. Verifique se o servidor está rodando.');
+        alert('Não foi possível enviar o formulário. Verifique se o servidor está rodando em ' + API_HOST);
       }
     });
   </script>
